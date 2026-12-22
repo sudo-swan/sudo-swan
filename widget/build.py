@@ -14,6 +14,7 @@ from html import escape
 from pathlib import Path
 
 USER = "sudo-swan"
+NAME = "Sangwoo An"
 SKIP_REPOS = {USER}  # 이 저장소의 코드는 언어 통계에서 뺀다
 KST = timezone(timedelta(hours=9))
 HERE = Path(__file__).parent
@@ -164,12 +165,12 @@ THEMES = {
 
 LAYOUTS = {
     "desktop": dict(
-        size=(880, 460), title=(32, 58.4, 42),
+        size=(880, 460), title=(32, 56.4, 37), handle=(33, 88.1, 18),
         rank=(448, 28, 194, 194, 56, 36), commits=(658, 28, 194, 194),
         months=(28, 238, 404, 194, 88), languages=(448, 238, 404, 194, 24),
     ),
     "phone": dict(
-        size=(390, 850), title=(24, 56.9, 36),
+        size=(390, 850), title=(24, 57.5, 34), handle=(25, 87.5, 17),
         rank=(16, 245, 172, 171, 50, 33), commits=(202, 245, 172, 171),
         months=(16, 430, 358, 190, 84), languages=(16, 634, 358, 200, 18),
     ),
@@ -270,7 +271,7 @@ def draw_languages(box, data, t):
 
 def describe(data):
     shares = ", ".join(f"{name} {share:.1f}%" for name, share, _ in language_share(data["languages"]))
-    return (f"{USER} on GitHub. Rank {rank(data)[0]}. {data['commits']:,} commits in the past year. "
+    return (f"{NAME} ({USER}) on GitHub. Rank {rank(data)[0]}. {data['commits']:,} commits in the past year. "
             f"{data['pull_requests']:,} pull requests. {sum(data['months'].values()):,} contributions in 12 months. {shares}.")
 
 
@@ -280,7 +281,9 @@ def draw(layout_name, theme_name, data):
     photo = base64.b64encode((HERE / "bg" / f"{layout_name}-{theme_name}.jpg").read_bytes()).decode()
     font = base64.b64encode((HERE / "font" / "Inter.woff2").read_bytes()).decode()
     x, y, size = layout["title"]
-    parts = [text(x, y, USER, size, 700, t["title"], -0.04 * size)]
+    parts = [text(x, y, NAME, size, 700, t["title"], -0.04 * size)]
+    x, y, size = layout["handle"]
+    parts.append(text(x, y, USER, size, 500, t["title"], -0.01 * size))
     parts += draw_rank(layout["rank"], data, t)
     parts += draw_commits(layout["commits"], data, t)
     parts += draw_months(layout["months"], data, t)
